@@ -6,14 +6,14 @@ Enhance site search with **synonym expansion** and **diacritics-insensitive matc
 directly from the Umbraco backoffice. Users searching "laptop" will also find content containing
 "máy tính", "pc", or "computer". Users searching without accents ("cong ty") will find "công ty".
 
-Works with **Umbraco 17**.
+Works with **Umbraco 17 and 18** (`net10.0`).
 
 Database support: **SQL Server**, **SQLite** and **PostgreSQL**.
 
 [![NuGet](https://img.shields.io/nuget/v/uTPro.Feature.SearchPlus.svg)](https://www.nuget.org/packages/uTPro.Feature.SearchPlus)
 [![NuGet Downloads](https://img.shields.io/nuget/dt/uTPro.Feature.SearchPlus.svg)](https://www.nuget.org/packages/uTPro.Feature.SearchPlus)
 [![Umbraco Marketplace](https://img.shields.io/badge/Umbraco-Marketplace-blue)](https://marketplace.umbraco.com/package/utpro.feature.searchplus)
-[![Umbraco 17](https://img.shields.io/badge/Umbraco-17-3544B1)](https://umbraco.com)
+[![Umbraco 17 & 18](https://img.shields.io/badge/Umbraco-17%20%26%2018-3544B1)](https://umbraco.com)
 [![License: Free (proprietary)](https://img.shields.io/badge/License-Free%20(proprietary)-green.svg)](LICENSE.txt)
 
 ---
@@ -24,7 +24,7 @@ Database support: **SQL Server**, **SQLite** and **PostgreSQL**.
 - **Diacritics-insensitive indexing** — the Examine ExternalIndex is automatically configured with an ASCII-folding analyzer so accented characters match their unaccented equivalents across all Latin-script languages (Vietnamese, French, Spanish, Portuguese, German, Turkish, Polish, Czech, Romanian, and more).
 - **Backoffice management UI** — create, edit, delete and test synonym groups from **Settings → uTPro Feature → Search Plus**. Includes real-time search/filter with diacritics-insensitive matching and pagination.
 - **Pre-loaded defaults** — 25 common Vietnamese–English synonym groups are seeded on first install.
-- **Automatic integration** — synonym expansion integrates directly with Umbraco's Examine search at query time with no code changes.
+- **Simple integration** - the diacritics-insensitive analyzer applies automatically to `ExternalIndex`, while synonym expansion is integrated by injecting `ISynonymProvider` and calling `Expand()` (or automatically when using `uTPro.Extension.Search`).
 - **REST API** — full CRUD + expansion test endpoints for automation and CI/CD pipelines.
 - **Database storage** — synonym data is stored in the Umbraco database (not files), supporting multi-instance / load-balanced deployments out of the box.
 - **Secure by default** — every endpoint requires access to the Settings section.
@@ -45,7 +45,7 @@ new diacritics-insensitive analyzer takes effect on existing content.
 
 | Umbraco | .NET | Target |
 |---|---|---|
-| 17 | .NET 10 | `net10.0` |
+| 17 & 18 | .NET 10 | `net10.0` |
 
 ---
 
